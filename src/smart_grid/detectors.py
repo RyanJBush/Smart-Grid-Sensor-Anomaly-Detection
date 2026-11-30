@@ -128,3 +128,25 @@ class RollingMADDetector:
                                  flag is not None, direction))
         self._history.append(voltage_v)  # appended only after scoring, flagged or not
         return flag
+
+class SustainedShiftDetector:
+    """Confirm only consecutive, same-direction excursions from fixed reference limits."""
+    method = "sustained_shift"
+
+    def __init__(self, lower_v, upper_v, consecutive_slots):
+        if consecutive_slots < 1:
+            raise ValueError("consecutive_slots must be positive")
+        self.limits = FixedLimitDetector(lower_v, upper_v)
+        self.required = consecutive_slots
+        self.direction = None
+        self.streak = 0
+
+    def update(self, timestamp, voltage_v):
+        flag = self.limits.update(timestamp, voltage_v)
+        direction = flag.direction if flag else None
+        if direction is None or direction != self.direction:
+            self.streak = 0
+        self.direction = direction
+        if flag:
+            self.streak += 1
+        return flag if self.streak >= self.required else None

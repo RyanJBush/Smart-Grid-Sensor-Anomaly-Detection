@@ -1,0 +1,164 @@
+[
+  {
+    "seed": 81231,
+    "method": "fixed_limit",
+    "monitored_sensor_hours": 119.0,
+    "faults_total": 6,
+    "faults_missed": 0,
+    "false_alert_events": 5,
+    "false_alerts_per_24_sensor_hours": 1.0084033613445378,
+    "mean_latency_min": 0.0,
+    "delay_minutes_by_fault": {
+      "SF11": 0.0,
+      "SF12": 0.0,
+      "SF13": 0.0,
+      "SF14": 0.0,
+      "SF15": 0.0,
+      "SF16": 0.0
+    }
+  },
+  {
+    "seed": 81231,
+    "method": "rolling_median_mad",
+    "monitored_sensor_hours": 119.0,
+    "faults_total": 6,
+    "faults_missed": 2,
+    "false_alert_events": 3,
+    "false_alerts_per_24_sensor_hours": 0.6050420168067228,
+    "mean_latency_min": 0.0,
+    "delay_minutes_by_fault": {
+      "SF11": null,
+      "SF12": 0.0,
+      "SF13": 0.0,
+      "SF14": 0.0,
+      "SF15": 0.0,
+      "SF16": null
+    }
+  },
+  {
+    "seed": 81231,
+    "method": "sustained_shift",
+    "monitored_sensor_hours": 119.0,
+    "faults_total": 6,
+    "faults_missed": 2,
+    "false_alert_events": 4,
+    "false_alerts_per_24_sensor_hours": 0.8067226890756303,
+    "mean_latency_min": 25.0,
+    "delay_minutes_by_fault": {
+      "SF11": 25.0,
+      "SF12": null,
+      "SF13": 25.0,
+      "SF14": 25.0,
+      "SF15": null,
+      "SF16": 25.0
+    }
+  },
+  {
+    "seed": 81232,
+    "method": "fixed_limit",
+    "monitored_sensor_hours": 119.08333333333333,
+    "faults_total": 6,
+    "faults_missed": 0,
+    "false_alert_events": 5,
+    "false_alerts_per_24_sensor_hours": 1.0076976906927921,
+    "mean_latency_min": 0.0,
+    "delay_minutes_by_fault": {
+      "SF11": 0.0,
+      "SF12": 0.0,
+      "SF13": 0.0,
+      "SF14": 0.0,
+      "SF15": 0.0,
+      "SF16": 0.0
+    }
+  },
+  {
+    "seed": 81232,
+    "method": "rolling_median_mad",
+    "monitored_sensor_hours": 119.08333333333333,
+    "faults_total": 6,
+    "faults_missed": 2,
+    "false_alert_events": 3,
+    "false_alerts_per_24_sensor_hours": 0.6046186144156753,
+    "mean_latency_min": 0.0,
+    "delay_minutes_by_fault": {
+      "SF11": null,
+      "SF12": 0.0,
+      "SF13": 0.0,
+      "SF14": 0.0,
+      "SF15": 0.0,
+      "SF16": null
+    }
+  },
+  {
+    "seed": 81232,
+    "method": "sustained_shift",
+    "monitored_sensor_hours": 119.08333333333333,
+    "faults_total": 6,
+    "faults_missed": 2,
+    "false_alert_events": 5,
+    "false_alerts_per_24_sensor_hours": 1.0076976906927921,
+    "mean_latency_min": 25.0,
+    "delay_minutes_by_fault": {
+      "SF11": 25.0,
+      "SF12": null,
+      "SF13": 25.0,
+      "SF14": 25.0,
+      "SF15": null,
+      "SF16": 25.0
+    }
+  },
+  {
+    "seed": 81233,
+    "method": "fixed_limit",
+    "monitored_sensor_hours": 118.83333333333333,
+    "faults_total": 6,
+    "faults_missed": 0,
+    "false_alert_events": 9,
+    "false_alerts_per_24_sensor_hours": 1.817671809256662,
+    "mean_latency_min": 0.0,
+    "delay_minutes_by_fault": {
+      "SF11": 0.0,
+      "SF12": 0.0,
+      "SF13": 0.0,
+      "SF14": 0.0,
+      "SF15": 0.0,
+      "SF16": 0.0
+    }
+  },
+  {
+    "seed": 81233,
+    "method": "rolling_median_mad",
+    "monitored_sensor_hours": 118.83333333333333,
+    "faults_total": 6,
+    "faults_missed": 2,
+    "false_alert_events": 3,
+    "false_alerts_per_24_sensor_hours": 0.605890603085554,
+    "mean_latency_min": 0.0,
+    "delay_minutes_by_fault": {
+      "SF11": null,
+      "SF12": 0.0,
+      "SF13": 0.0,
+      "SF14": 0.0,
+      "SF15": 0.0,
+      "SF16": null
+    }
+  },
+  {
+    "seed": 81233,
+    "method": "sustained_shift",
+    "monitored_sensor_hours": 118.83333333333333,
+    "faults_total": 6,
+    "faults_missed": 2,
+    "false_alert_events": 4,
+    "false_alerts_per_24_sensor_hours": 0.8078541374474053,
+    "mean_latency_min": 25.0,
+    "delay_minutes_by_fault": {
+      "SF11": 25.0,
+      "SF12": null,
+      "SF13": 25.0,
+      "SF14": 25.0,
+      "SF15": null,
+      "SF16": 25.0
+    }
+  }
+]
