@@ -1,0 +1,17 @@
+{
+  "version": "shift-v2",
+  "seeds": [81231, 81232, 81233],
+  "sustained_detector": {"lower_v": 116.5, "upper_v": 123.5, "consecutive_slots": 6},
+  "heldout_schedule": [
+    ["benign_load_change",10,"08:00",48,3.9],
+    ["sustained_shift",10,"15:00",54,-4.7],
+    ["spike",11,"04:30",1,9.0],
+    ["sustained_shift",11,"16:30",90,5.8],
+    ["benign_load_change",12,"12:30",36,-3.0],
+    ["sustained_shift",13,"04:00",32,-6.9],
+    ["outage",13,"10:00",8,null],
+    ["spike",14,"06:35",2,-8.2],
+    ["sustained_shift",14,"12:00",95,4.3]
+  ],
+  "matching": "Reuse smart_grid.evaluation.evaluate_method and frozen one-to-one contributing-flag rule on the common eligible held-out slots. Record every miss, minutes to first in-fault flag, and unmatched events per 24 eligible sensor-hours. No parameter search."
+}
