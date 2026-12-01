@@ -19,9 +19,9 @@ Run `python run_shift_comparison.py` for the [predeclared v2 comparison](config/
 
 | Method | Missed events out of 18 | Mean delay for detected events | Unmatched alerts per 24 monitored hours across replays (range) |
 |---|---:|---:|---:|
-| Fixed limits | 0 | 0 min | 1.01–1.82 |
-| Rolling MAD | 6 | 0 min | 0.60–0.61 |
-| Six consecutive excursions | 6 | 25 min | 0.81–1.01 |
+| Fixed limits | 0 | 0 min | 1.01â€“1.82 |
+| Rolling MAD | 6 | 0 min | 0.60â€“0.61 |
+| Six consecutive excursions | 6 | 25 min | 0.81â€“1.01 |
 
 The new detector found all twelve sustained shifts and missed all six short spikes. Rolling MAD missed two shifts per replay. Fixed limits detected every event and produced the most unmatched alerts overall. The [per-seed report](results/shift-v2.json) records individual delays, misses, false-alert counts and exposure. These synthetic comparisons use invented voltage thresholds.
 
