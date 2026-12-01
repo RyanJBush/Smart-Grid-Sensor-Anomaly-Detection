@@ -12,6 +12,19 @@ to this one seeded fixture (seed 20260101, 5-minute cadence, 15 days, one sensor
 Two causal detectors are compared: a **fixed-limit** band and a **rolling median/MAD** detector. Each reading is
 scored using only earlier readings.
 
+
+## Three seeded replays with long shifts
+
+Run `python run_shift_comparison.py` for the [predeclared v2 comparison](config/shift-v2.json). The three seeds vary voltage noise and dropouts under one shared event schedule. Each replay contains four sustained shifts and two short spikes, plus benign load changes and a telemetry gap. All methods use the same five-day scoring window, eligible slots and one-to-one event matching.
+
+| Method | Missed events out of 18 | Mean delay for detected events | Unmatched alerts per 24 monitored hours across replays (range) |
+|---|---:|---:|---:|
+| Fixed limits | 0 | 0 min | 1.01–1.82 |
+| Rolling MAD | 6 | 0 min | 0.60–0.61 |
+| Six consecutive excursions | 6 | 25 min | 0.81–1.01 |
+
+The new detector found all twelve sustained shifts and missed all six short spikes. Rolling MAD missed two shifts per replay. Fixed limits detected every event and produced the most unmatched alerts overall. The [per-seed report](results/shift-v2.json) records individual delays, misses, false-alert counts and exposure. These synthetic comparisons use invented voltage thresholds.
+
 ## Setup
 
 Python 3.13. Dependencies are pinned in `requirements-dev.txt` (pandas, pytest, matplotlib).

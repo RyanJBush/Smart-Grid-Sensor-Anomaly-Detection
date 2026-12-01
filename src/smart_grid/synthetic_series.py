@@ -101,7 +101,7 @@ def _ts(slot: int) -> pd.Timestamp:
     return SERIES_START + pd.Timedelta(minutes=slot * INTERVAL_MIN)
 
 
-def build_synthetic(seed: int = SEED):
+def build_synthetic(seed: int = SEED, *, schedule=None):
     """Return (readings, faults, context_events) DataFrames. Deterministic for a given seed."""
     n = N_DAYS * SLOTS_PER_DAY
     offset = [0.0] * n
@@ -109,7 +109,7 @@ def build_synthetic(seed: int = SEED):
     in_fault = [False] * n
     faults, context = [], []
 
-    for kind, day, hhmm, length, mag in SCHEDULE:
+    for kind, day, hhmm, length, mag in (SCHEDULE if schedule is None else schedule):
         s = _slot(day, hhmm)
         e = s + length
         if kind in FAULT_KINDS:
