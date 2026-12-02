@@ -138,7 +138,7 @@ partition was not used for selection and settings were not changed afterwards. T
 
 ```bash
 python verify_freeze.py     # checks the shipped freeze; writes nothing
-python -m pytest -q         # 103 tests; temporary directories only
+python -m pytest -q         # 104 tests; temporary directories only
 python run_heldout.py       # the demo command
 ```
 
