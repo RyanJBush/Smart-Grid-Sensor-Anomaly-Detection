@@ -7,7 +7,8 @@ synthetic sensor readings, using frozen configurations and held-out fault evalua
 
 **Everything here is SYNTHETIC.** The data are invented by a seeded generator, every threshold is an arbitrary
 test setting, and no result says anything about real grid equipment or operational limits. Findings are specific
-to this one seeded fixture (seed 20260101, 5-minute cadence, 15 days, one sensor).
+to this one seeded fixture (seed 20260101, 5-minute cadence, 15 days, one sensor), plus the three-seed v2 replay
+(seeds 81231-81233) described below.
 
 Two causal detectors are compared: a **fixed-limit** band and a **rolling median/MAD** detector. Each reading is
 scored using only earlier readings.
@@ -24,6 +25,8 @@ Run `python run_shift_comparison.py` for the [predeclared v2 comparison](config/
 | Six consecutive excursions | 6 | 25 min | 0.81–1.01 |
 
 The new detector found all twelve sustained shifts and missed all six short spikes. Rolling MAD missed two shifts per replay. Fixed limits detected every event and produced the most unmatched alerts overall. The [per-seed report](results/shift-v2.json) records individual delays, misses, false-alert counts and exposure. These synthetic comparisons use invented voltage thresholds.
+
+**How the new detector's settings were chosen.** The 6-slot persistence and the 116.5/123.5 V band were set by hand alongside the held-out schedule, in the same protocol commit, not selected on tuning data. Spikes (1-2 slots) cannot satisfy a 6-slot rule, and every shift lasts 32-95 slots, so "missed all six spikes, found all twelve shifts" and the 25-minute delay ((6 - 1) x 5 min) follow from the design rather than being a detection finding. The twelve detections are four shifts replayed under three noise seeds, not twelve independent events. The band also differs from the frozen 117/123 V fixed limit: 116.5/123.5 V is the 3.5 V half-width candidate that the frozen tuning run rejected (1.008 false alerts per 24 h on the tuning partition against a 1.0 budget; [`config/tuning_candidates.csv`](config/tuning_candidates.csv)). Its lower unmatched-alert rate therefore mixes a wider band with persistence, and this comparison does not separate the two effects.
 
 ## Setup
 
@@ -135,7 +138,7 @@ partition was not used for selection and settings were not changed afterwards. T
 
 ```bash
 python verify_freeze.py     # checks the shipped freeze; writes nothing
-python -m pytest -q         # 103 tests; temporary directories only
+python -m pytest -q         # 104 tests; temporary directories only
 python run_heldout.py       # the demo command
 ```
 
@@ -159,7 +162,7 @@ python run_tuning.py --out-dir /tmp/regen
 - `data/` - synthetic readings (detector input) and separate fault / context-event label files
 - `config/` - `frozen_config.json` (+ `frozen_config.sha256` pin), `fixture_manifest.json`, `tuning_candidates.csv`
 - `results/heldout/` - published held-out artifacts
-- `tests/` - 103 tests; `run_heldout.py`, `run_tuning.py`, `verify_freeze.py`, `run_reference.py`
+- `tests/` - 104 tests; `run_heldout.py`, `run_tuning.py`, `verify_freeze.py`, `run_reference.py`
 
 ## Limits
 
